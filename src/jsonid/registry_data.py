@@ -1020,6 +1020,22 @@ _registry = [
             {"KEY": "marks", "ISTYPE": list},
         ],
     ),
+    # Specimen and field definitions from the format producer:
+    # https://github.com/hannes-wan/story-loom-official/tree/b310194c9ca59a3fab15030ebba006279370eca5/examples/project-format
+    registry_class.RegistryEntry(
+        identifier="jrid:0086",
+        name=[{"@en": "Story Loom screenplay project (schema 1)"}],
+        markers=[
+            {"KEY": "schema_version", "ISTYPE": int},
+            {"KEY": "schema_version", "IS": 1},
+            {"KEY": "blocks", "ISTYPE": list},
+            {"KEY": "characters", "ISTYPE": list},
+            {"KEY": "scene_meta", "ISTYPE": dict},
+            {"KEY": "narration", "ISTYPE": dict},
+            {"GOTO": "narration", "KEY": "narrator_voice", "ISTYPE": str},
+            {"KEY": "pronunciation_overrides", "ISTYPE": list},
+        ],
+    ),
 ]
 
 
