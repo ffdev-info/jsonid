@@ -296,7 +296,7 @@ def build_identifier(
     core = _get_core(base_obj.doctype)
     match_obj.mime = core.mime
     if base_obj.compression:
-        match_obj.mime = base_obj.compression
+        match_obj.mime = [base_obj.compression]
     if base_obj.doctype == DOCTYPE_JSONL:
         try:
             suffix = base_obj.compression.split("/")[1]
