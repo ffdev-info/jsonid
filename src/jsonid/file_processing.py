@@ -388,6 +388,8 @@ async def identify_plaintext_bytestream(
             valid, data, doctype = decode(contents, strategy)
             if not valid:
                 continue
+            if base_obj.compression and doctype != registry.DOCTYPE_JSONL:
+                continue
             if not analyse and doctype == registry.DOCTYPE_JSONL:
                 # Treat the first line of a JSONL file as the authoritative
                 # object type.
